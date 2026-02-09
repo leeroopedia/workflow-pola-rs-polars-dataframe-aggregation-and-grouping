@@ -1,0 +1,53 @@
+# Default configuration for DataFrame Aggregation and Grouping pipeline
+#
+# Data source settings
+data:
+  # "csv_url", "csv_file", or "synthetic"
+  source_type: synthetic
+  # Path or URL (used when source_type is csv_url or csv_file)
+  source_path: ""
+  # Number of rows for synthetic data
+  synthetic_rows: 1000
+
+# Grouping settings
+grouping:
+  # Columns to group by
+  keys:
+    - category
+    - region
+  # Preserve input row order (slower but deterministic)
+  maintain_order: false
+
+# Aggregation settings
+aggregation:
+  # Metrics to compute per group
+  metrics:
+    - sum
+    - mean
+    - min
+    - max
+    - count
+  # Column to aggregate
+  value_column: amount
+
+# Window function settings
+windows:
+  # Enable window function computation
+  enabled: true
+  # Partition column for window functions
+  partition_by: category
+  # Window operations to apply
+  operations:
+    - rank
+    - cumulative_sum
+    - group_mean
+
+# Output settings
+output:
+  # "parquet", "csv", or "console"
+  format: console
+  # Output file path (used when format is parquet or csv)
+  path: output/results
+  # Sort results by this column (descending)
+  sort_by: amount_sum
+  sort_descending: true
